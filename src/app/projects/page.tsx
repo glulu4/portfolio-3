@@ -47,7 +47,12 @@ const Page = () => {
 
         return (
             <div className="transition-opacity duration-500 opacity-100">
-                <button onClick={handleBackClick} className="text-hoverColor text-sm sm:text-xl hover:text-hoverColor mb-4 ">
+                <button
+                    type="button"
+                    onClick={handleBackClick}
+                    aria-label="Back to all projects"
+                    className="mb-6 -ml-4 inline-flex min-h-11 items-center rounded-md px-4 py-2 text-base font-medium text-hoverColor transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hoverColor focus-visible:ring-offset-2 focus-visible:ring-offset-black active:bg-white/15 sm:text-xl"
+                >
                     ← Back
                 </button>
                 <h1 className="text-4xl w-full sm:text-7xl font-bold text-whitesmoke">{project.title}</h1>

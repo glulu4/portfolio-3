@@ -1,12 +1,10 @@
 
-import { config } from "@/config";
-import { signOgImageUrl } from "@/lib/og-image";
-import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
-import { Inter, Rethink_Sans} from "next/font/google";
+import {config} from "@/config";
+import {signOgImageUrl} from "@/lib/og-image";
+import {cn} from "@/lib/utils";
+import type {Metadata} from "next";
+import {Inter, Rethink_Sans} from "next/font/google";
 import "./globals.css";
-import {Header} from "@/components/Header";
-import {Footer} from "@/components/Footer";
 import Providers from "@/components/theme-provider";
 // const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -58,7 +56,7 @@ export default function RootLayout({
             {/* <Header /> */}
             {children}
             {/* <Footer /> */}
-            </main>
+          </main>
         </Providers>
       </body>
     </html>
