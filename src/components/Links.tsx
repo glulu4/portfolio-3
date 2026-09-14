@@ -6,6 +6,20 @@ import ContactModal from "./ContactModal";
 import SocialLinks from "./SocialLinks";
 import clsx from "clsx";
 
+/**
+ * Scaling text re-rasterizes the glyphs and looks blurry mid-animation, so the
+ * hover state uses a small lift plus a sliding underline instead.
+ */
+const LINK_CLASSES = clsx(
+    "relative inline-block transform-gpu will-change-transform",
+    "transition-[color,transform] duration-300 ease-smooth",
+    "hover:text-hoverColor hover:-translate-y-0.5",
+    "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full",
+    "after:origin-left after:scale-x-0 after:bg-hoverColor",
+    "after:transition-transform after:duration-300 after:ease-smooth",
+    "hover:after:scale-x-100"
+);
+
 export default function Links() {
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [pathName, setPathName] = useState("");
@@ -29,18 +43,16 @@ export default function Links() {
                     <button
                         key={link.url}
                         onClick={() => setIsModalVisible(true)}
-                        className={clsx("hover:text-hoverColor",
-                            "hover:text-hoverColor hover:scale-110 transition-transform duration-300 ease-in-out"
-                        )}
+                        className={LINK_CLASSES}
                     >
                         {link.name}
                     </button>
                 ) : (
-                    <a 
-                        key={link.url} 
-                        href={link.url} 
-                        className="hover:text-hoverColor hover:scale-110 transition-transform duration-300 ease-in-out"
-                    > 
+                    <a
+                        key={link.url}
+                        href={link.url}
+                        className={LINK_CLASSES}
+                    >
                         {link.name}
                     </a>
                 )

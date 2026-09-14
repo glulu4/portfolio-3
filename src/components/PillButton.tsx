@@ -44,14 +44,18 @@ export function PillButton({filterOptions, onCategoriesChange, className}: PillB
                                     type="button"
                                     onClick={() => toggle(d)}
                                     aria-pressed={active}
-                                    className={`whitespace-nowrap rounded-full px-3 py-1 text-sm transition-colors
+                                    className={`whitespace-nowrap rounded-full px-3 py-1 text-sm transform-gpu
+                                        transition-[background-color,transform] duration-300 ease-smooth
+                                        hover:-translate-y-0.5 active:scale-95
                                         ${active
                                             ? 'bg-hoverColor text-white border-hoverColor'
                                             : 'bg-textSec hover:bg-textTert text-white font-medium'
                                         }`}
                                 >
                                     {d}
-                                    {active && <Check className="inline-block ml-1 h-3 w-3" />}
+                                    {active && (
+                                        <Check className="inline-block ml-1 h-3 w-3 animate-in fade-in zoom-in-50 duration-200" />
+                                    )}
                                 </button>
                             </CarouselItem>
                         );

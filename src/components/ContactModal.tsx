@@ -15,10 +15,10 @@ export default function ContactModal({
             <Dialog as="div" className="relative z-50" onClose={() => setIsOpen(false)}>
                 <Transition.Child
                     as={Fragment}
-                    enter="ease-out duration-300"
+                    enter="transition-opacity duration-300 ease-smooth"
                     enterFrom="opacity-0"
                     enterTo="opacity-100"
-                    leave="ease-in duration-200"
+                    leave="transition-opacity duration-200 ease-smooth-in-out"
                     leaveFrom="opacity-100"
                     leaveTo="opacity-0"
                 >
@@ -28,14 +28,14 @@ export default function ContactModal({
                 <div className="fixed inset-0 flex items-center justify-center px-10 sm:px-0">
                     <Transition.Child
                         as={Fragment}
-                        enter="ease-out duration-300"
-                        enterFrom="opacity-0 scale-95"
-                        enterTo="opacity-100 scale-100"
-                        leave="ease-in duration-200"
-                        leaveFrom="opacity-100 scale-100"
-                        leaveTo="opacity-0 scale-95"
+                        enter="transition duration-300 ease-smooth"
+                        enterFrom="opacity-0 scale-95 translate-y-2"
+                        enterTo="opacity-100 scale-100 translate-y-0"
+                        leave="transition duration-200 ease-smooth-in-out"
+                        leaveFrom="opacity-100 scale-100 translate-y-0"
+                        leaveTo="opacity-0 scale-95 translate-y-2"
                     >
-                        <Dialog.Panel className="w-full  max-w-sm p-6 bg-modalbg rounded-lg shadow-lg transform transition-all">
+                        <Dialog.Panel className="w-full max-w-sm p-6 bg-modalbg rounded-lg shadow-lg transform-gpu will-change-transform">
                             {/* Left Section: Placeholder for Image (can be customized) */}
                             <div className="relative flex items-center justify-center  mb-4">
                                 <h2 className="text-whitesmoke text-xl sm:text-2xl font-bold">
@@ -47,7 +47,7 @@ export default function ContactModal({
                             <div className="flex flex-col justify-center">
                                 {/* Close Button */}
                                 <button
-                                    className="absolute top-2 right-2 text-hoverColor text-3xl hover:text-gray-800"
+                                    className="absolute top-2 right-2 text-hoverColor text-3xl transition-colors duration-200 hover:text-gray-800"
                                     onClick={() => setIsOpen(false)}
                                 >
                                     ×

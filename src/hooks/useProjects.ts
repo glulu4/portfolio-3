@@ -3,24 +3,16 @@ import {Category, ProjectData, projects} from "../../public/projects";
 
 export const useProjects = () => {
     const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
-    const [isTransitioning, setIsTransitioning] = useState(false);
     const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
+    // The view swap is animated by <AnimatePresence mode="wait">, so state can
+    // flip immediately instead of being delayed by a timer.
     const handleProjectClick = (project: ProjectData) => {
-        setIsTransitioning(true); // Start fade-out
-
-        setTimeout(() => {
-            setSelectedProject(project); // Switch to project details
-            setIsTransitioning(false); // Fade-in project
-        }, 500); // Match transition duration
+        setSelectedProject(project);
     };
 
     const handleBackClick = () => {
-        setIsTransitioning(true); // Start fade-out
-        setTimeout(() => {
-            setSelectedProject(null); // Show project list again
-            setIsTransitioning(false); // Fade-in list
-        }, 500);
+        setSelectedProject(null);
     };
 
     // This function will be called by PillButton when categories are toggled
@@ -35,7 +27,6 @@ export const useProjects = () => {
     return {
         // State
         selectedProject,
-        isTransitioning,
         selectedCategories,
 
         // Actions
