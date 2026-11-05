@@ -21,6 +21,7 @@ export enum Category {
 export const projects = [
   {
     title: "Lulu Web Studio",
+    summary: "Website for my freelance web design business",
     skills: [Skill.UI, Skill.UX, Skill.FullStack], // Inferred from React and Tailwind
     category: Category.Website,
     link: "https://www.luluwebstudio.com",
@@ -32,6 +33,7 @@ export const projects = [
   },
   {
     title: "Quantified",
+    summary: "Health tracking app built with React Native and Firebase",
     skills: [Skill.UI, Skill.UX, Skill.FullStack], // Inferred from React Native and Firebase
     category: Category.MobileApp,
     link: null,
@@ -43,6 +45,7 @@ export const projects = [
   },
   {
     title: "Screenshot Auto-Renamer",
+    summary: "Rust tool that names screenshots with OpenAI Vision",
     skills: [Skill.Development],
     category: Category.DesktopApp,
     link: null,
@@ -55,6 +58,7 @@ export const projects = [
   },
   {
     title: "Currency Arbitrage Detector",
+    summary: "C++ Bellman-Ford search for currency arbitrage",
     skills: [Skill.Development],
     category: Category.Programming,
     link: null,
@@ -68,6 +72,7 @@ export const projects = [
 
   {
     title: "Receipt Budget Tracker",
+    summary: "Receipt-scanning expense tracker for small restaurants",
     skills: [Skill.UI, Skill.FullStack], // Inferred from React Native and Flask
     category: Category.MobileApp,
     link: null,
@@ -78,6 +83,7 @@ export const projects = [
   },
   {
     title: "Bouncing DVD Logo",
+    summary: "The classic bouncing DVD logo, rebuilt in React",
     skills: [Skill.UI], // Inferred from React
     category: Category.Website,
     link: `/dvd`,
@@ -87,6 +93,7 @@ export const projects = [
   },
   {
     title: "Snap App",
+    summary: "Flutter productivity web app built with MVVM",
     skills: [Skill.UI, Skill.Development], // Inferred from Flutter
     category: Category.Website,
     link: null,
@@ -97,6 +104,7 @@ export const projects = [
   },
   {
     title: "ML Complex Word Classifier",
+    summary: "Naive Bayes and logistic regression word classifier",
     skills: [Skill.Development], // Inferred from Python
     category: Category.Script,
     link: null,
@@ -107,6 +115,7 @@ export const projects = [
   },
   {
     title: "Python Bank Statement Parser",
+    summary: "Turns PDF bank statements into Pandas DataFrames",
     skills: [Skill.Development], // Inferred from Python
     category: Category.Script,
     link: "https://example.com/python-parser",
@@ -116,6 +125,7 @@ export const projects = [
   },
   {
     title: "Python Invoice Parser",
+    summary: "Freelance script that converts invoices and applies taxes",
     skills: [Skill.Development],
     category: Category.Script,
     link: "https://example.com/python-parser",
@@ -125,6 +135,7 @@ export const projects = [
   },
   {
     title: "Tableau Interactive Dashboard",
+    summary: "Freelance Tableau dashboard for nursing home data",
     skills: [Skill.Visual], // Inferred from Tableau
     category: Category.Dashboard,
     link: "https://example.com/tableau-dashboard",

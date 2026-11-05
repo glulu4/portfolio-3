@@ -3,13 +3,14 @@ import {Skill} from "../../public/projects";
 
 interface WorkRowProps {
     title: string;
+    summary: string;
     skills: Skill[];
     category: string;
 }
 
 const EASE = "ease-smooth";
 
-const WorkRow = ({title, skills, category}: WorkRowProps) => {
+const WorkRow = ({title, summary, skills, category}: WorkRowProps) => {
     return (
         <div
             className={clsx(
@@ -19,15 +20,35 @@ const WorkRow = ({title, skills, category}: WorkRowProps) => {
                 "transition-colors duration-300", EASE
             )}
         >
-            <h2
-                className={clsx(
-                    "text-textTert text-xl sm:text-3xl font-bold flex-1 text-left",
-                    "transform-gpu transition-[transform,color] duration-300", EASE,
-                    "group-hover:translate-x-2 group-hover:text-whitesmoke"
-                )}
-            >
-                {title}
-            </h2>
+            <div className="flex-1 text-left">
+                <h2
+                    className={clsx(
+                        "text-textTert text-xl sm:text-3xl font-bold",
+                        "transform-gpu transition-[transform,color] duration-300", EASE,
+                        "group-hover:translate-x-2 group-hover:text-whitesmoke"
+                    )}
+                >
+                    {title}
+                </h2>
+                {/* Always shown on touch screens; revealed on hover from md up.
+                    The 0fr -> 1fr grid row animates height without measuring it. */}
+                <div
+                    className={clsx(
+                        "grid md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]",
+                        "transition-[grid-template-rows] duration-300", EASE
+                    )}
+                >
+                    <p
+                        className={clsx(
+                            "overflow-hidden pt-1 text-sm sm:text-base text-gray-300",
+                            "md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-x-2",
+                            "transform-gpu transition-[transform,opacity] duration-300", EASE
+                        )}
+                    >
+                        {summary} →
+                    </p>
+                </div>
+            </div>
             <p
                 className={clsx(
                     "hidden lg:block text-sm sm:text-lg lg:text-xl text-gray-400 flex-1 text-center",

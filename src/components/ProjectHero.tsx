@@ -23,7 +23,7 @@ const ProjectHero = ({video, header, children, onVideoReady}: ProjectHeroProps) 
                 onCanPlay={onVideoReady}
             />
             {/* Overlay container with a semi-transparent background */}
-            <div className="relative z-10 flex flex-col h-full w-full bg-black bg-opacity-50 px-6">
+            <div className="relative z-10 flex flex-col h-full w-full bg-black bg-opacity-70 px-6">
                 <div className=" pl-3 pt-5 sm:pl-10 sm:pt-10">
                     {header}
                 </div>

@@ -163,6 +163,7 @@ const Page = () => {
                                                     >
                                                         <WorkRow
                                                             title={item.title}
+                                                            summary={item.summary}
                                                             skills={item.skills}
                                                             category={item.category}
                                                         />
