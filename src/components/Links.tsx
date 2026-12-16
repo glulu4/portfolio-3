@@ -31,13 +31,14 @@ export default function Links() {
     const links = [
         {name: "Home", url: "/"},
         {name: "Work", url: "/projects"},
+        {name: "Résumé", url: "/gabriel-lulu-resume.pdf"},
         {name: "Contact", url: "/contact"},
     ];
 
     const linksToDisplay = links.filter((link) => link.url !== pathName);
 
     return (
-        <div className="pl-2 flex flex-row items-center gap-6 text-textTert text-lg">
+        <div className="pl-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-textTert text-lg sm:gap-x-6">
             {linksToDisplay.map((link) =>
                 link.name === "Contact" ? (
                     <button
